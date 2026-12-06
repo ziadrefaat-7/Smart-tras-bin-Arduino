@@ -1,1 +1,75 @@
 
+#include <Servo.h>
+
+Servo lidServo;
+
+// Ultrasonic Sensor Pins
+const int trigPin = 9;
+const int echoPin = 10;
+
+// Servo Motor Pin
+const int servoPin = 6;
+
+// Settings
+const int detectionDistance = 20;
+const int openAngle = 90;
+const int closeAngle = 0;
+
+unsigned long lastDetectionTime = 0;
+const unsigned long closeDelay = 3000;
+
+bool lidIsOpen = false;
+
+void setup() {
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+
+  lidServo.attach(servoPin);
+  lidServo.write(closeAngle);
+
+  Serial.begin(9600);
+}
+
+void loop() {
+  long duration;
+  int distance;
+
+  // Send ultrasonic signal
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  // Read distance
+  duration = pulseIn(echoPin, HIGH, 30000);
+
+  if (duration == 0) {
+    distance = 999;
+  } else {
+    distance = duration * 0.034 / 2;
+  }
+
+  Serial.println(distance);
+
+  // Detect nearby object
+  if (distance > 0 && distance <= detectionDistance) {
+    lastDetectionTime = millis();
+
+    if (!lidIsOpen) {
+      lidServo.write(openAngle);
+      lidIsOpen = true;
+    }
+  }
+
+  // Close lid after 3 seconds
+  if (lidIsOpen &&
+      millis() - lastDetectionTime >= closeDelay) {
+    lidServo.write(closeAngle);
+    lidIsOpen = false;
+  }
+
+  delay(50);
+}
+
