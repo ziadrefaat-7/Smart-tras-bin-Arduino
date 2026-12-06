@@ -1,1 +1,24 @@
+# Circuit Connections
 
+## Arduino Uno and Ultrasonic Sensor (HC-SR04)
+
+| Component Pin | Arduino Pin |
+|---|---|
+| VCC | 5V |
+| GND | GND |
+| TRIG | D9 |
+| ECHO | D10 |
+
+## Servo Motor (SG90)
+
+| Servo Wire | Arduino Connection |
+|---|---|
+| Signal (Orange) | D6 |
+| VCC (Red) | 5V Supply |
+| GND (Brown) | GND |
+
+## How It Works
+
+The ultrasonic sensor detects objects near the trash bin.
+When an object is detected within 20 cm, the servo motor opens the lid.
+The lid closes automatically after 3 seconds.
