@@ -35,4 +35,4 @@ A smart trash bin designed to open automatically when someone approaches it, usi
 ## Project Type
 Hardware / Arduino Project
 ______
-![Smart Automatic Dustbin](https://github.com/ziadrefaat-7/smart-bin-project-2026/blob/main/0B5F8F77-930E-4F6E-A64B-21851D72E37F.png)
+![Smart Automatic Dustbin](./3E9968FC-2F59-427F-A72E-1AB9942231FE.png)
