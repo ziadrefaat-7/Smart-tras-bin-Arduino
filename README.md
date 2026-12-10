@@ -35,4 +35,3 @@ A smart trash bin designed to open automatically when someone approaches it, usi
 ## Project Type
 Hardware / Arduino Project
 ______
-3E9968FC-2F59-427F-A72E-1AB9942231FE.png
